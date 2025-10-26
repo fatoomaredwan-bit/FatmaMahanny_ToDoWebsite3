@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyDay Web</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand-wrap"><div class="brand">MyDay Web</div></div>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="myday" id="navMyDay">
+          <img src="icons/Icon (1).png" class="sb-ic" alt="My Day"><span>My Day</span>
+        </button>
+        <button class="nav-btn" data-view="important" id="navImportant">
+          <img src="icons/Icon (2).png" class="sb-ic" alt="Important"><span>Important</span>
+        </button>
+        <button class="nav-btn" data-view="planned" id="navPlanned">
+          <img src="icons/Icon (3).png" class="sb-ic" alt="Planned"><span>Planned</span>
+        </button>
+        <button class="nav-btn" data-view="all" id="navAll">
+          <img src="icons/Icon (4).png" class="sb-ic" alt="All Tasks"><span>All Tasks</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <img id="pageIcon" class="page-ic" src="icons/Container (1).png" alt="Icon">
+        <div class="title-col">
+          <h1 id="pageTitle">My Day</h1>
+          <div id="pageSub" class="page-sub">Tuesday, October 7</div>
+        </div>
+        <button id="openAddModal" class="add-btn"><span class="plus">+</span> Add Task</button>
+      </header>
+
+      <section id="progressCard" class="progress" hidden>
+        <div class="progress-top">
+          <span id="progressLabel">Today's Progress</span>
+          <span id="progressText">0 of 0 completed</span>
+        </div>
+        <div class="bar"><div id="barFill"></div></div>
+      </section>
+
+      <section id="allTabs" class="tabs" hidden>
+        <div class="tabs-bg">
+          <button class="tab active" data-filter="all" id="tabAll">All</button>
+          <button class="tab" data-filter="Work" id="tabWork">Work</button>
+          <button class="tab" data-filter="Personal" id="tabPersonal">Personal</button>
+        </div>
+      </section>
+
+      <section id="groupList" class="group-list"></section>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal" id="modalBox">
+      <div class="modal-head">
+        <div class="modal-title">Add New Task</div>
+        <button id="modalClose" class="modal-close" aria-label="Close">×</button>
+      </div>
+      <form id="taskForm">
+        <label class="label">Title *</label>
+        <input class="input" id="fTitle" type="text" placeholder="Task title..." required/>
+
+        <label class="label">Description</label>
+        <textarea class="input" id="fDesc" placeholder="Details (optional)"></textarea>
+
+        <label class="label">Due Date</label>
+        <div class="input with-icon">
+          <img src="icons/Icon (5).png" class="input-ic" alt="Calendar">
+          <input type="date" id="fDue">
+        </div>
+
+        <label class="label">Priority</label>
+        <div class="priority">
+          <button type="button" class="prio" data-prio="Low">Low</button>
+          <button type="button" class="prio active" data-prio="Medium">Medium</button>
+          <button type="button" class="prio" data-prio="High">High</button>
+        </div>
+
+        <label class="label">Tags</label>
+        <input class="input" id="fTags" placeholder="Add tags... (press Enter)"/>
+        <div class="hint">Press Enter to add tag. Max 6 tags.</div>
+        <div class="tag-list" id="tagList"></div>
+
+        <label class="label">Status</label>
+        <select class="input" id="fStatus">
+          <option>To Do</option>
+          <option>In Progress</option>
+          <option>Done</option>
+        </select>
+
+        <label class="label">Category</label>
+        <select class="input" id="fCategory">
+          <option>Work</option>
+          <option>Personal</option>
+        </select>
+
+        <div class="modal-actions">
+          <button class="add-btn" type="submit"><span class="plus">+</span> Add Task</button>
+          <button id="cancelAdd" class="btn-cancel" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
